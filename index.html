@@ -8,7 +8,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -788,7 +788,7 @@
 
     <!-- 1. HOME (Full-Screen Executive Hero + 8 Color-Coded Menu Boxes) -->
     <section id="view-home" class="view-section active">
-      <div class="relative overflow-hidden bg-black text-white min-h-screen flex items-end">
+      <div class="relative overflow-hidden bg-black text-white min-h-[calc(100vh-70px)] lg:h-[calc(100vh-70px)] flex items-end">
         <!-- Ambient red & emerald lighting matching the crimson suit lapel -->
         <div class="absolute inset-0 pointer-events-none"
           style="background:
@@ -867,15 +867,15 @@
           </div>
         </div>
 
-        <div class="w-full px-4 sm:px-8 lg:px-10 xl:px-12 pt-16 lg:pt-0 relative z-10">
-          <div class="flex flex-col lg:flex-row items-center lg:items-end gap-6 lg:gap-6 xl:gap-8 min-h-screen">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-14 lg:pt-0 relative z-10 h-full">
+          <div class="flex flex-col lg:flex-row items-center lg:items-end gap-4 lg:gap-2 xl:gap-4 h-full lg:h-[calc(100vh-70px)]">
 
             <!-- Large Portrait Anchored on the Far Left -->
-            <div class="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-none lg:w-[42%] xl:w-[42%] shrink-0 flex justify-center lg:justify-start self-end order-2 lg:order-1">
+            <div class="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-none lg:w-[36%] xl:w-[36%] shrink-0 flex justify-center lg:justify-start self-end order-2 lg:order-1">
               <img
                 src="images/Agus%20Hari%20Sutrisno,%20S.Pd.,%20M.Pd.,%20Gr.jpg"
                 alt="Agus Hari Sutrisno, S.Pd., M.Pd., Gr."
-                class="w-full lg:w-auto lg:h-[98vh] xl:h-[99vh] max-h-[980px] object-contain object-bottom select-none pointer-events-none"
+                class="w-full lg:w-auto lg:h-[90vh] max-h-[calc(100vh-72px)] object-contain object-bottom select-none pointer-events-none"
                 style="mix-blend-mode: lighten;"
                 onerror="const tries=['images/Agus%20Hari%20Sutrisno,%20S.Pd.,%20M.Pd.,%20Gr..jpg','Agus%20Hari%20Sutrisno,%20S.Pd.,%20M.Pd.,%20Gr.jpg','Agus%20Hari%20Sutrisno,%20S.Pd.,%20M.Pd.,%20Gr..jpg']; const i=parseInt(this.dataset.try||'0',10); if(i<tries.length){this.dataset.try=i+1; this.src=tries[i];}else{this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');}">
               <div class="hidden w-full h-80 sm:h-96 rounded-t-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-slate-300 p-6 text-center">
@@ -886,14 +886,14 @@
             </div>
 
             <!-- Right Column: Fluid Single-Line Name, Location & 8 Colorful Menu Boxes with Inline SVG Icons -->
-            <div class="relative z-20 flex-1 w-full min-w-0 text-center lg:text-left order-1 lg:order-2 lg:self-center lg:py-8">
+            <div class="relative z-20 flex-1 w-full min-w-0 text-center lg:text-left order-1 lg:order-2 lg:self-center lg:py-4 lg:-ml-10 xl:-ml-14 lg:pr-2">
               <h1 class="font-extrabold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-amber-100 to-rose-300 bg-clip-text text-transparent drop-shadow-[0_8px_32px_rgba(225,29,72,0.45)]"
-                  style="font-size: clamp(2rem, 3.9vw, 3.85rem);">
+                  style="font-size: clamp(1.85rem, 3.5vw, 3.45rem);">
                 Ruang Karya &amp; Dedikasi
               </h1>
 
-              <p class="mt-2.5 font-bold tracking-tight leading-[1.18] text-white/95 lg:whitespace-nowrap"
-                 style="font-size: clamp(1.15rem, 2.05vw, 2.05rem);">
+              <p class="mt-2 font-bold tracking-wide leading-[1.2] bg-gradient-to-r from-amber-100 via-white to-rose-100 bg-clip-text text-transparent lg:whitespace-nowrap"
+                 style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.15rem, 2.05vw, 2.05rem);">
                 <span>Agus Hari Sutrisno,</span> <span class="whitespace-nowrap">S.Pd., M.Pd., Gr.</span>
               </p>
 
@@ -902,78 +902,78 @@
                 <span>Kecamatan Bantaran Kabupaten Probolinggo</span>
               </p>
 
-              <!-- 8 Distinct Colorful Menu Boxes (Horizontal: Large Icon Left + Name Right) -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4 mt-7 lg:mt-9">
+              <!-- 8 Distinct Colorful Menu Boxes (Fit Cleanly Without Clipping on 100% Zoom) -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-6 lg:mt-7">
                 <button type="button" onclick="navigateTo('home')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-emerald-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-emerald-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/Home.png" alt="Home" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">Home</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">Home</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('profil')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-indigo-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-indigo-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/Profil.png" alt="Profil" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">Profil</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">Profil</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('teacher')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-blue-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-blue-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/Teacher.png" alt="Teacher" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 9h6"/><path d="M7 12h4"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 9h6"/><path d="M7 12h4"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">Teacher</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">Teacher</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('pgp-a7')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-teal-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-teal-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/PGP%20Angkatan%207.png" alt="PGP Angkatan 7" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">PGP Angkatan 7</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">PGP Angkatan 7</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('pgp-pp')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-amber-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-amber-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/PGP%20PP%20Angkatan%2011.png" alt="PGP PP Angkatan 11" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">PGP PP Angkatan 11</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">PGP PP Angkatan 11</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('pelatihan')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-violet-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-violet-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/Pelatihan.png" alt="Pelatihan" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-2.5L17 22l-1.5-9"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-2.5L17 22l-1.5-9"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">Pelatihan</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">Pelatihan</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('bigbook')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-rose-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-rose-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/Big%20Book.png" alt="Big Book" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2Z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2Z"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2Z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2Z"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">Big Book</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">Big Book</div>
                 </button>
 
                 <button type="button" onclick="navigateTo('steam')"
-                  class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-700 px-4 py-4 sm:px-5 sm:py-5 text-left text-white shadow-lg shadow-cyan-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-3.5 sm:gap-4 min-h-[82px] sm:min-h-[92px]">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition overflow-hidden p-1.5">
+                  class="group relative rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-700 px-3 py-3 sm:px-3.5 sm:py-3.5 text-left text-white shadow-lg shadow-cyan-950/50 border border-white/20 hover:-translate-y-1 hover:shadow-2xl hover:brightness-110 transition-all duration-300 flex items-center gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[74px] w-full min-w-0">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden p-1">
                     <img src="images/STEAM.png" alt="STEAM" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                    <svg class="hidden w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 14h7"/></svg>
+                    <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 14h7"/></svg>
                   </div>
-                  <div class="font-extrabold text-sm sm:text-base xl:text-[17px] leading-snug tracking-tight drop-shadow-sm">STEAM</div>
+                  <div class="font-bold text-[12.5px] sm:text-[13.5px] xl:text-[14.5px] leading-tight tracking-tight drop-shadow-sm min-w-0 break-words">STEAM</div>
                 </button>
               </div>
             </div>
@@ -3503,32 +3503,32 @@
     <!-- Sleek Colorful Gradient Divider Line (Replaces White Gap) -->
     <div class="h-[3px] w-full bg-gradient-to-r from-emerald-500 via-cyan-400 via-violet-500 to-rose-500"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col items-center justify-center gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-center">
       <div class="flex items-center justify-center gap-4 sm:gap-5 flex-wrap">
         <!-- Instagram -->
         <a href="https://www.instagram.com/agusharisutrisno?evlk=eTJ5YmxubmVjN3Y0" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"
-          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-pink-400/70 hover:shadow-pink-500/30 transition-all duration-300 flex items-center justify-center">
+          class="group w-10 h-10 rounded-xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-pink-400/70 hover:shadow-pink-500/30 transition-all duration-300 flex items-center justify-center">
           <img src="images/Instagram.jpg" alt="Instagram" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
           <svg class="hidden w-6 h-6 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
         </a>
 
         <!-- TikTok -->
         <a href="https://www.tiktok.com/@adik.guru?_r=1&_t=ZS-9Cd8aiVgdtc" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"
-          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-cyan-400/70 hover:shadow-cyan-500/30 transition-all duration-300 flex items-center justify-center">
+          class="group w-10 h-10 rounded-xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-cyan-400/70 hover:shadow-cyan-500/30 transition-all duration-300 flex items-center justify-center">
           <img src="images/Tik%20Tok.png" alt="TikTok" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
           <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
         </a>
 
         <!-- Facebook -->
         <a href="https://www.facebook.com/share/1GCxpqjYgx/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"
-          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-blue-400/70 hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center">
+          class="group w-10 h-10 rounded-xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-blue-400/70 hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center">
           <img src="images/Facebook.png" alt="Facebook" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
           <svg class="hidden w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
         </a>
 
         <!-- Gmail (Direct Compose to agusharisutrisno15@gmail.com) -->
         <a href="mailto:agusharisutrisno15@gmail.com" title="Kirim Email ke agusharisutrisno15@gmail.com" aria-label="Kirim Email Gmail"
-          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white p-1.5 border border-white/20 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-rose-400/80 hover:shadow-rose-500/30 transition-all duration-300 flex items-center justify-center">
+          class="group w-10 h-10 rounded-xl overflow-hidden bg-white p-1.5 border border-white/20 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-rose-400/80 hover:shadow-rose-500/30 transition-all duration-300 flex items-center justify-center">
           <img src="images/G-Mail.png" alt="Gmail" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
           <svg class="hidden w-6 h-6 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
         </a>
