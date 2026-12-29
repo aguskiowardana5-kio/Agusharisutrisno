@@ -885,13 +885,14 @@
                 <span>Kecamatan Bantaran Kabupaten Probolinggo</span>
               </p>
 
-              <!-- 8 Distinct Colorful Menu Boxes (Inline SVG Icons — Always Visible) -->
+              <!-- 8 Distinct Colorful Menu Boxes (Using User's Uploaded PNG Logos with SVG Fallback) -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 mt-7 lg:mt-9">
                 <!-- 1. Home -->
                 <button type="button" onclick="navigateTo('home')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 p-4 text-left text-white shadow-lg shadow-emerald-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/Home.png" alt="Home" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">Home</div>
                 </button>
@@ -899,8 +900,9 @@
                 <!-- 2. Profil -->
                 <button type="button" onclick="navigateTo('profil')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 p-4 text-left text-white shadow-lg shadow-indigo-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/Profil.png" alt="Profil" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">Profil</div>
                 </button>
@@ -908,17 +910,19 @@
                 <!-- 3. Teacher -->
                 <button type="button" onclick="navigateTo('teacher')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 p-4 text-left text-white shadow-lg shadow-blue-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 9h6"/><path d="M7 12h4"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/Teacher.png" alt="Teacher" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 9h6"/><path d="M7 12h4"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">Teacher</div>
                 </button>
 
-                <!-- 4. PGP Angkatan 7 (Opens sub-menu hub a. Personil – i. Lokakarya) -->
+                <!-- 4. PGP Angkatan 7 -->
                 <button type="button" onclick="navigateTo('pgp-a7')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 p-4 text-left text-white shadow-lg shadow-teal-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/PGP%20Angkatan%207.png" alt="PGP Angkatan 7" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">PGP Angkatan 7</div>
                 </button>
@@ -926,8 +930,9 @@
                 <!-- 5. PGP PP Angkatan 11 -->
                 <button type="button" onclick="navigateTo('pgp-pp')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-left text-white shadow-lg shadow-amber-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/PGP%20PP%20Angkatan%2011.png" alt="PGP PP Angkatan 11" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">PGP PP Angkatan 11</div>
                 </button>
@@ -935,8 +940,9 @@
                 <!-- 6. Pelatihan -->
                 <button type="button" onclick="navigateTo('pelatihan')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 p-4 text-left text-white shadow-lg shadow-violet-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-2.5L17 22l-1.5-9"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/Pelatihan.png" alt="Pelatihan" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-2.5L17 22l-1.5-9"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">Pelatihan</div>
                 </button>
@@ -944,8 +950,9 @@
                 <!-- 7. Big Book -->
                 <button type="button" onclick="navigateTo('bigbook')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 p-4 text-left text-white shadow-lg shadow-rose-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2Z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2Z"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/Big%20Book.png" alt="Big Book" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2Z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2Z"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">Big Book</div>
                 </button>
@@ -953,8 +960,9 @@
                 <!-- 8. STEAM -->
                 <button type="button" onclick="navigateTo('steam')"
                   class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-700 p-4 text-left text-white shadow-lg shadow-cyan-950/50 border border-white/15 hover:-translate-y-1 hover:shadow-xl hover:brightness-110 transition-all duration-300">
-                  <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 14h7"/></svg>
+                  <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:scale-110 transition overflow-hidden p-1.5">
+                    <img src="images/STEAM.png" alt="STEAM" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M8.5 14h7"/></svg>
                   </div>
                   <div class="font-bold text-sm leading-tight">STEAM</div>
                 </button>
@@ -3482,19 +3490,39 @@
   </main>
 
   <!-- Footer -->
-  <footer id="siteFooter" class="relative z-10 transition-all duration-300 bg-slate-900 text-slate-300 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <div>
-        <div class="font-semibold text-white">Portofolio Pendidikan Guru Penggerak Angkatan 7</div>
-        <div class="text-slate-400 text-xs mt-0.5">Agus Hari Sutrisno • Di-hosting gratis dengan GitHub Pages</div>
-      </div>
-      <div class="flex items-center gap-4 text-xs">
-        <button type="button" onclick="navigateTo('home')" class="hover:text-white transition">Home</button>
-        <button type="button" onclick="navigateTo('profil')" class="hover:text-white transition">Profil</button>
-        <button type="button" onclick="navigateTo('dk')" class="hover:text-white transition">DK</button>
-        <button type="button" onclick="navigateTo('koneksi')" class="hover:text-white transition">Koneksi</button>
-        <button type="button" onclick="navigateTo('jurnal')" class="hover:text-white transition">Jurnal</button>
-        <button type="button" onclick="navigateTo('lokakarya')" class="hover:text-white transition">Lokakarya</button>
+  <footer id="siteFooter" class="relative z-10 transition-all duration-300 bg-[#060911] text-slate-300">
+    <!-- Sleek Colorful Gradient Divider Line (Replaces White Gap) -->
+    <div class="h-[3px] w-full bg-gradient-to-r from-emerald-500 via-cyan-400 via-violet-500 to-rose-500"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col items-center justify-center gap-4">
+      <div class="flex items-center justify-center gap-4 sm:gap-5 flex-wrap">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/agusharisutrisno?evlk=eTJ5YmxubmVjN3Y0" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"
+          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-pink-400/70 hover:shadow-pink-500/30 transition-all duration-300 flex items-center justify-center">
+          <img src="images/Instagram.jpg" alt="Instagram" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <svg class="hidden w-6 h-6 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@adik.guru?_r=1&_t=ZS-9Cd8aiVgdtc" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"
+          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-cyan-400/70 hover:shadow-cyan-500/30 transition-all duration-300 flex items-center justify-center">
+          <img src="images/Tik%20Tok.png" alt="TikTok" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <svg class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/1GCxpqjYgx/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"
+          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white/5 border border-white/15 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-blue-400/70 hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center">
+          <img src="images/Facebook.png" alt="Facebook" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <svg class="hidden w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+
+        <!-- Gmail (Direct Compose to agusharisutrisno15@gmail.com) -->
+        <a href="mailto:agusharisutrisno15@gmail.com" title="Kirim Email ke agusharisutrisno15@gmail.com" aria-label="Kirim Email Gmail"
+          class="group w-12 h-12 rounded-2xl overflow-hidden bg-white p-1.5 border border-white/20 shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-rose-400/80 hover:shadow-rose-500/30 transition-all duration-300 flex items-center justify-center">
+          <img src="images/G-Mail.png" alt="Gmail" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <svg class="hidden w-6 h-6 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
       </div>
     </div>
   </footer>
