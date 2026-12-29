@@ -31,28 +31,166 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dropdown:hover .dropdown-menu,
-    .dropdown:focus-within .dropdown-menu { display: block; }
-    .view-section { display: none; animation: fadeIn 0.25s ease-out; }
-    .view-section.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    :root {
+      --theme-accent: #059669;
+      --theme-accent-2: #0d9488;
+      --theme-soft: #ecfdf5;
+      --theme-border: #a7f3d0;
+      --theme-text: #047857;
     }
-    .photo-card img { transition: transform 0.3s ease; }
-    .photo-card:hover img { transform: scale(1.04); }
+
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Top animated theme bar on navbar */
+    #navThemeBar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-2));
+      transition: background 0.45s ease;
+    }
+    #navSweep {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-2));
+      box-shadow: 0 0 10px var(--theme-accent);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #navSweep.run {
+      animation: sweepLoad 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sweepLoad {
+      0% { width: 0%; opacity: 1; }
+      70% { width: 100%; opacity: 1; }
+      100% { width: 100%; opacity: 0; }
+    }
+
+    /* Brand badge color sync */
+    #brandBadge {
+      background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-2));
+      transition: background 0.45s ease, transform 0.25s ease, box-shadow 0.35s ease;
+    }
+    #brandBadge:hover {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 8px 18px -6px var(--theme-accent);
+    }
+
+    /* Smooth active menu transitions */
+    .nav-btn {
+      position: relative;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--theme-accent);
+      transform: translateX(-50%);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
+    }
+    .nav-btn.nav-active {
+      background-color: var(--theme-soft) !important;
+      color: var(--theme-text) !important;
+      box-shadow: inset 0 0 0 1px var(--theme-border), 0 4px 12px -4px rgba(15, 23, 42, 0.12);
+    }
+    .nav-btn.nav-active::after {
+      width: 56%;
+    }
+
+    /* Dropdown active highlight & spring animation */
+    .dropdown-menu {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      pointer-events: none;
+      display: block !important;
+      visibility: hidden;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
+    }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .dropdown-menu button {
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+    .dropdown-menu button:hover {
+      transform: translateX(3px);
+    }
+    .dropdown-menu button.dd-active {
+      background-color: var(--theme-soft) !important;
+      color: var(--theme-text) !important;
+      font-weight: 600;
+      border-left-color: var(--theme-accent);
+    }
+
+    /* Section entrance reveal */
+    .view-section { display: none; }
+    .view-section.active {
+      display: block;
+      animation: viewReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Staggered card entrance animation */
+    .stagger-card {
+      opacity: 0;
+      animation: cardPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Subtle hover lift on interactive cards */
+    .view-section.active .grid > div,
+    .view-section.active .grid > button,
+    .view-section.active .grid > a {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .view-section.active .grid > div:hover,
+    .view-section.active .grid > button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Soft active page badge tint */
+    .photo-card img { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+    .photo-card:hover img { transform: scale(1.05); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- Navbar -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+  <div id="navSweep"></div>
+  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-40 shadow-sm">
+    <div id="navThemeBar"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Brand -->
         <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-          <div class="w-9 h-9 rounded-lg bg-brand-700 text-white flex items-center justify-center shadow-sm">
+          <div id="brandBadge" class="w-9 h-9 rounded-lg text-white flex items-center justify-center shadow-sm">
             <i data-lucide="graduation-cap" class="w-5 h-5"></i>
           </div>
           <div class="leading-tight">
@@ -289,7 +427,7 @@
           <div class="px-6 sm:px-8 pb-8">
             <div class="flex flex-col sm:flex-row sm:items-end gap-5 -mt-14 mb-6">
               <div class="w-28 h-28 rounded-2xl bg-slate-100 border-4 border-white shadow-md flex items-center justify-center text-slate-400 shrink-0 overflow-hidden relative">
-                <img src="images/foto-profil.jpg" alt="Agus Hari Sutrisno" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                <img src="images/foto-profil.png" alt="Agus Hari Sutrisno" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                 <div class="hidden w-full h-full flex items-center justify-center">
                   <i data-lucide="user" class="w-14 h-14"></i>
                 </div>
@@ -2698,19 +2836,19 @@
 
     // 13 Personil: 1 Fasilitator, 2 Pengajar Praktik, 10 Guru Penggerak
     const PERSONIL_DATA = [
-      { peran: 'Fasilitator', nama: '[Isi Nama Fasilitator]', instansi: '[Isi Instansi / Kota]', badge: 'bg-brand-100 text-brand-800' },
-      { peran: 'Pengajar Praktik 1', nama: '[Isi Nama Pengajar Praktik 1]', instansi: '[Isi Instansi / Kota]', badge: 'bg-sky-100 text-sky-800' },
-      { peran: 'Pengajar Praktik 2', nama: '[Isi Nama Pengajar Praktik 2]', instansi: '[Isi Instansi / Kota]', badge: 'bg-sky-100 text-sky-800' },
-      { peran: 'Guru Penggerak 1', nama: 'Agus Hari Sutrisno', instansi: '[Isi Nama Sekolah]', badge: 'bg-amber-100 text-amber-800' },
-      { peran: 'Guru Penggerak 2', nama: '[Isi Nama Guru Penggerak 2]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 3', nama: '[Isi Nama Guru Penggerak 3]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 4', nama: '[Isi Nama Guru Penggerak 4]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 5', nama: '[Isi Nama Guru Penggerak 5]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 6', nama: '[Isi Nama Guru Penggerak 6]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 7', nama: '[Isi Nama Guru Penggerak 7]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 8', nama: '[Isi Nama Guru Penggerak 8]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 9', nama: '[Isi Nama Guru Penggerak 9]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' },
-      { peran: 'Guru Penggerak 10', nama: '[Isi Nama Guru Penggerak 10]', instansi: '[Isi Nama Sekolah]', badge: 'bg-slate-100 text-slate-700' }
+      { peran: 'Fasilitator', nama: 'Sugianto S.Pd., M.Pd., Gr.', instansi: 'SD NEGERI GEBANG 04 KABUPATEN JEMBER', badge: 'bg-brand-100 text-brand-800', foto: 'images/Sugianto S.Pd.,M.Pd..png' },
+      { peran: 'Pengajar Praktik 1', nama: 'Rahayu Sih Utami, S.Pd., Gr.', instansi: 'SD NEGERI SUMBERKRAMAT KABUPATEN PROBOLINGGO', badge: 'bg-sky-100 text-sky-800', foto: 'images/Rahayu Sih Utami, S.Pd.png' },
+      { peran: 'Pengajar Praktik 2', nama: 'Maini Y., S.Pd., M.M., Gr.', instansi: 'PENGAWAS SUMBERASIH KEBUDAYAAN PROBOLINGGO', badge: 'bg-sky-100 text-sky-800', foto: 'images/Maini Y., S.Pd., M.M..png' },
+      { peran: 'Guru Penggerak 1', nama: 'Agus Hari Sutrisno S.Pd., M.Pd., Gr.', instansi: 'SD Negeri Kedungrejo I', badge: 'bg-amber-100 text-amber-800', foto: 'images/foto-profil.png' },
+      { peran: 'Guru Penggerak 2', nama: 'Arif Octanto, S.Pd.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Arif Octanto, S.Pd..png' },
+      { peran: 'Guru Penggerak 3', nama: 'Arif Rohman Saleh, S.Pd. Gr.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Arif Rohman Saleh, S.Pd. Gr..png' },
+      { peran: 'Guru Penggerak 4', nama: 'Eka Norma Yulita, S.Pd., M.Pd., Gr.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Eka Norma Yulita, S.Pd., M.Pd., Gr..png' },
+      { peran: 'Guru Penggerak 5', nama: 'Fresti Dwi Oktafiani, S.Pd. Gr.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Fresti Dwi Oktafiani, S.Pd. Gr..png' },
+      { peran: 'Guru Penggerak 6', nama: 'Lutfi Kurnia Budi, S.Pd. Gr.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Lutfi Kurnia Budi, S.Pd. Gr..png' },
+      { peran: 'Guru Penggerak 7', nama: 'Mochamad Firman Utomo, S.Si. Gr', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Mochamad Firman Utomo, S.Si. Gr.png' },
+      { peran: 'Guru Penggerak 8', nama: 'Rohmi Kusbiyanti S.Pd.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Rohmi Kusbiyanti S.Pd..png' },
+      { peran: 'Guru Penggerak 9', nama: 'Suwanda, S.Pd., M.Pd., Gr.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Suwanda, S.Pd., M.Pd., Gr..png' },
+      { peran: 'Guru Penggerak 10', nama: 'Taufik Surya Hadi, S.E., M.Pd. Gr.', instansi: 'Kabupaten Probolinggo', badge: 'bg-slate-100 text-slate-700', foto: 'images/Taufik Surya Hadi, S.E., M.Pd. Gr..png' }
     ];
 
     const MODUL_DATA = {
@@ -2809,21 +2947,83 @@
     // =========================================================================
     // NAVIGASI & RENDER
     // =========================================================================
-    const PGP_VIEWS = ['personil', 'modul1', 'modul2', 'modul3', 'dk', 'jurnal', 'aksinyata', 'pendampingan', 'lokakarya'];
+    const PGP_VIEWS = ['personil', 'modul1', 'modul2', 'modul3', 'dk', 'koneksi', 'jurnal', 'aksinyata', 'pendampingan', 'lokakarya'];
     let activeSubState = { modul1: '1.1', modul2: '2.1', modul3: '3.1', pendampingan: 1, lokakarya: 1 };
 
+    const VIEW_THEMES = {
+      home:         { accent: '#059669', accent2: '#0d9488', soft: '#ecfdf5', border: '#a7f3d0', text: '#047857' },
+      profil:       { accent: '#4f46e5', accent2: '#6366f1', soft: '#eef2ff', border: '#c7d2fe', text: '#4338ca' },
+      personil:     { accent: '#0d9488', accent2: '#10b981', soft: '#f0fdfa', border: '#99f6e4', text: '#0f766e' },
+      modul1:       { accent: '#047857', accent2: '#10b981', soft: '#ecfdf5', border: '#6ee7b7', text: '#065f46' },
+      modul2:       { accent: '#0f766e', accent2: '#14b8a6', soft: '#f0fdfa', border: '#5eead4', text: '#115e59' },
+      modul3:       { accent: '#0284c7', accent2: '#06b6d4', soft: '#f0f9ff', border: '#bae6fd', text: '#0369a1' },
+      dk:           { accent: '#d97706', accent2: '#f59e0b', soft: '#fffbeb', border: '#fde68a', text: '#b45309' },
+      koneksi:      { accent: '#7c3aed', accent2: '#8b5cf6', soft: '#f5f3ff', border: '#ddd6fe', text: '#6d28d9' },
+      jurnal:       { accent: '#ea580c', accent2: '#f97316', soft: '#fff7ed', border: '#fed7aa', text: '#c2410c' },
+      aksinyata:    { accent: '#e11d48', accent2: '#f43f5e', soft: '#fff1f2', border: '#fecdd3', text: '#be123c' },
+      pendampingan: { accent: '#0284c7', accent2: '#38bdf8', soft: '#f0f9ff', border: '#bae6fd', text: '#0369a1' },
+      lokakarya:    { accent: '#4338ca', accent2: '#6366f1', soft: '#eef2ff', border: '#c7d2fe', text: '#3730a3' }
+    };
+
+    function applyThemeForView(viewId) {
+      const t = VIEW_THEMES[viewId] || VIEW_THEMES.home;
+      const root = document.documentElement.style;
+      root.setProperty('--theme-accent', t.accent);
+      root.setProperty('--theme-accent-2', t.accent2);
+      root.setProperty('--theme-soft', t.soft);
+      root.setProperty('--theme-border', t.border);
+      root.setProperty('--theme-text', t.text);
+
+      // Trigger smooth top loading sweep
+      const sweep = document.getElementById('navSweep');
+      if (sweep) {
+        sweep.classList.remove('run');
+        void sweep.offsetWidth;
+        sweep.classList.add('run');
+      }
+    }
+
+    function animateSectionCards(section) {
+      if (!section) return;
+      const items = section.querySelectorAll('.grid > div, .grid > button, .photo-card');
+      items.forEach((el, idx) => {
+        el.classList.remove('stagger-card');
+        el.style.animationDelay = '';
+        void el.offsetWidth;
+        const delay = Math.min(idx * 45, 420);
+        el.style.animationDelay = delay + 'ms';
+        el.classList.add('stagger-card');
+      });
+    }
+
     function navigateTo(viewId) {
+      applyThemeForView(viewId);
+
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       const target = document.getElementById('view-' + viewId);
-      if (target) target.classList.add('active');
+      if (target) {
+        // Re-trigger section entrance animation cleanly
+        void target.offsetWidth;
+        target.classList.add('active');
+        animateSectionCards(target);
+      }
 
-      // Update active nav highlight
+      // Update active nav highlight (desktop top nav)
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('bg-brand-50', 'text-brand-700');
+        btn.classList.remove('bg-brand-50', 'text-brand-700', 'nav-active');
       });
       const navKey = PGP_VIEWS.includes(viewId) ? 'pgp' : viewId;
       const activeBtn = document.querySelector(`.nav-btn[data-nav="${navKey}"]`);
-      if (activeBtn) activeBtn.classList.add('bg-brand-50', 'text-brand-700');
+      if (activeBtn) activeBtn.classList.add('nav-active');
+
+      // Update active item inside dropdown menu
+      document.querySelectorAll('.dropdown-menu button').forEach(btn => {
+        btn.classList.remove('dd-active');
+        const onclickAttr = btn.getAttribute('onclick') || '';
+        if (onclickAttr.includes(`navigateTo('${viewId}')`)) {
+          btn.classList.add('dd-active');
+        }
+      });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       try { history.replaceState(null, '', '#' + viewId); } catch (e) {}
@@ -2859,8 +3059,11 @@
     function renderPersonil() {
       document.getElementById('personilGrid').innerHTML = PERSONIL_DATA.map(p => `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition">
-          <div class="w-14 h-14 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center shrink-0">
-            <i data-lucide="user-round" class="w-7 h-7"></i>
+          <div class="w-16 h-16 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 overflow-hidden border border-slate-200">
+            <img src="${encodeURI(p.foto)}" alt="${p.nama}" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full flex items-center justify-center">
+              <i data-lucide="user-round" class="w-7 h-7"></i>
+            </div>
           </div>
           <div class="min-w-0">
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${p.badge} mb-1">${p.peran}</span>
