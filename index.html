@@ -265,7 +265,7 @@
       position: absolute;
       border-radius: 9999px;
       filter: blur(85px);
-      opacity: 0.36;
+      opacity: 0.5;
       will-change: transform;
       transition: background 0.9s ease;
     }
@@ -630,21 +630,20 @@
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
     <div class="bg-orb bg-orb-3"></div>
-    <!-- Rotating Dashed Rings -->
-    <div class="bg-ring" style="width: 340px; height: 340px; top: -80px; right: 6%; animation-duration: 38s;"></div>
-    <div class="bg-ring" style="width: 220px; height: 220px; bottom: 8%; left: 3%; animation-duration: 28s; animation-direction: reverse;"></div>
-    <!-- Soft Rising Glass Bubbles -->
-    <div class="bg-bubble" style="left: 8%; width: 26px; height: 26px; animation-duration: 15s; animation-delay: 0s;"></div>
-    <div class="bg-bubble" style="left: 20%; width: 42px; height: 42px; animation-duration: 19s; animation-delay: 3s;"></div>
-    <div class="bg-bubble" style="left: 36%; width: 18px; height: 18px; animation-duration: 13s; animation-delay: 1s;"></div>
-    <div class="bg-bubble" style="left: 54%; width: 52px; height: 52px; animation-duration: 22s; animation-delay: 5s;"></div>
-    <div class="bg-bubble" style="left: 71%; width: 28px; height: 28px; animation-duration: 16s; animation-delay: 2s;"></div>
-    <div class="bg-bubble" style="left: 86%; width: 38px; height: 38px; animation-duration: 20s; animation-delay: 4s;"></div>
-    <div class="bg-bubble" style="left: 94%; width: 22px; height: 22px; animation-duration: 14s; animation-delay: 6s;"></div>
+    <!-- Rotating Dashed Rings (Clearly Visible) -->
+    <div class="bg-ring" style="width: 320px; height: 320px; top: -60px; right: 4%; animation-duration: 24s;"></div>
+    <div class="bg-ring" style="width: 240px; height: 240px; bottom: 6%; left: 2%; animation-duration: 18s; animation-direction: reverse;"></div>
+    <div class="bg-ring" style="width: 170px; height: 170px; top: 38%; right: 2%; animation-duration: 15s;"></div>
+    <!-- Vivid Rising Glass Bubbles (Clearly Visible Motion) -->
+    <div class="bg-bubble" style="left: 4%;  width: 44px; height: 44px; animation-duration: 11s; animation-delay: 0s;"></div>
+    <div class="bg-bubble" style="left: 14%; width: 68px; height: 68px; animation-duration: 14s; animation-delay: -3s;"></div>
+    <div class="bg-bubble" style="left: 28%; width: 32px; height: 32px; animation-duration: 10s; animation-delay: -1s;"></div>
+    <div class="bg-bubble" style="left: 42%; width: 76px; height: 76px; animation-duration: 16s; animation-delay: -6s;"></div>
+    <div class="bg-bubble" style="left: 58%; width: 46px; height: 46px; animation-duration: 12s; animation-delay: -4s;"></div>
+    <div class="bg-bubble" style="left: 72%; width: 62px; height: 62px; animation-duration: 13s; animation-delay: -8s;"></div>
+    <div class="bg-bubble" style="left: 85%; width: 54px; height: 54px; animation-duration: 11.5s; animation-delay: -2s;"></div>
+    <div class="bg-bubble" style="left: 93%; width: 36px; height: 36px; animation-duration: 9.5s; animation-delay: -5s;"></div>
   </div>
-
-  <!-- Navbar -->
-  <div id="navSweep"></div>
 
   <!-- Floating Logo Toggle Button (Click to Show/Hide Left Sidebar) -->
   <button type="button" id="sidebarLogoBtn" onclick="toggleSidebar()" aria-label="Tampilkan atau sembunyikan menu" title="Menu"
@@ -1028,38 +1027,38 @@
     <!-- 2. PROFIL -->
     <section id="view-profil" class="view-section">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-md border border-slate-200/80 overflow-hidden mb-6">
-          <!-- Animated Green Gradient Banner with Enlarged Photo & White Name Inside -->
-          <div class="relative overflow-hidden px-6 sm:px-10 py-8 sm:py-10 text-white"
-               style="background: linear-gradient(125deg, #064e3b 0%, #047857 42%, #0f766e 72%, #065f46 100%); background-size: 220% 220%; animation: heroShift 11s ease infinite;">
-            <div class="absolute inset-0 opacity-[0.10] pointer-events-none"
-                 style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 24px 24px;"></div>
+        <div class="bg-white/75 backdrop-blur-md rounded-3xl shadow-lg border border-white/80 overflow-hidden mb-6">
+          <!-- Soft Pastel Animated Gradient Banner (No Green) -->
+          <div class="relative overflow-hidden px-6 sm:px-10 py-8 sm:py-10"
+               style="background: linear-gradient(125deg, #dbeafe 0%, #e0e7ff 32%, #f3e8ff 64%, #fce7f3 100%); background-size: 240% 240%; animation: heroShift 10s ease infinite;">
+            <div class="absolute inset-0 opacity-[0.22] pointer-events-none"
+                 style="background-image: radial-gradient(#6366f1 1.1px, transparent 1.1px); background-size: 24px 24px;"></div>
             <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-center gap-6 sm:gap-8 text-center sm:text-left">
-              <!-- Full Portrait Photo (2:3 Formal Ratio) Inside Green Banner -->
-              <div class="w-32 sm:w-36 lg:w-40 aspect-[2/3] rounded-2xl bg-red-600 border-4 border-white/95 shadow-2xl flex items-center justify-center shrink-0 overflow-hidden">
+              <!-- Full Portrait Photo (2:3 Formal Ratio) -->
+              <div class="w-32 sm:w-36 lg:w-44 aspect-[2/3] rounded-2xl bg-red-600 border-4 border-white shadow-2xl flex items-center justify-center shrink-0 overflow-hidden">
                 <img src="images/foto-profil.png?v=3" alt="Agus Hari Sutrisno" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                 <div class="hidden w-full h-full flex items-center justify-center text-white/80">
                   <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
                 </div>
               </div>
               <div class="flex-1 min-w-0">
-                <h2 class="font-extrabold tracking-wide leading-[1.15] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]"
-                    style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.65rem, 3.1vw, 2.75rem);">
+                <h2 class="font-extrabold tracking-wide leading-[1.15] text-indigo-950 drop-shadow-[0_2px_10px_rgba(255,255,255,0.85)]"
+                    style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.7rem, 3.2vw, 2.85rem);">
                   Agus Hari Sutrisno S.Pd., M.Pd., Gr.
                 </h2>
 
-                <!-- School Logo + Name Side by Side -->
-                <div class="mt-3.5 inline-flex items-center gap-3 bg-white/12 backdrop-blur-sm border border-white/20 rounded-2xl px-3.5 py-2 shadow-sm">
-                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
-                    <img src="images/logo-sd.png" alt="Logo SD Negeri Kedungrejo I" class="w-full h-full object-contain"
-                      onerror="const tries=['images/logo-sd.jpeg','images/logo-sd.jpg','images/WhatsApp%20Image%202026-06-04%20at%2010.30.53.jpeg','logo-sd.png','logo-sd.jpeg']; const i=parseInt(this.dataset.try||'0',10); if(i<tries.length){this.dataset.try=i+1; this.src=tries[i];}else{this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');}">
-                    <svg class="hidden w-6 h-6 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+                <!-- Bigger School Logo (images/Logo.png) + Bigger School Name -->
+                <div class="mt-4 inline-flex items-center gap-3.5 bg-white/80 backdrop-blur-md border border-indigo-200/80 rounded-2xl px-4 py-2.5 shadow-md">
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden border border-indigo-100">
+                    <img src="images/Logo.png" alt="Logo SD Negeri Kedungrejo I" class="w-full h-full object-contain"
+                      onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-7 h-7 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
                   </div>
-                  <span class="text-white font-bold text-base sm:text-lg tracking-wide">SD Negeri Kedungrejo I</span>
+                  <span class="text-indigo-950 font-extrabold text-lg sm:text-xl lg:text-2xl tracking-tight">SD Negeri Kedungrejo I</span>
                 </div>
 
-                <!-- Separate Role Line Below School -->
-                <p class="text-emerald-100 font-semibold text-base sm:text-lg mt-2.5 tracking-wide">
+                <!-- Bigger Separate Role Line Below School -->
+                <p class="text-indigo-800 font-bold text-lg sm:text-xl mt-3 tracking-wide">
                   Guru Kelas
                 </p>
               </div>
