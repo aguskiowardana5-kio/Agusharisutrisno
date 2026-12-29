@@ -3887,6 +3887,7 @@
 
     function renderHomeCards() {
       const grid = document.getElementById('homeQuickGrid');
+      if (!grid) return;
       grid.innerHTML = QUICK_CARDS.map(c => `
         <button type="button" onclick="navigateTo('${c.id}')" class="group text-left bg-white rounded-2xl p-5 border border-slate-200 hover:border-brand-300 hover:shadow-md transition flex flex-col">
           <div class="flex items-center justify-between mb-4">
