@@ -265,7 +265,7 @@
       position: absolute;
       border-radius: 9999px;
       filter: blur(85px);
-      opacity: 0.24;
+      opacity: 0.36;
       will-change: transform;
       transition: background 0.9s ease;
     }
@@ -291,7 +291,7 @@
       bottom: -140px;
       left: 28%;
       background: var(--theme-accent);
-      opacity: 0.16;
+      opacity: 0.26;
       animation: floatOrb3 26s ease-in-out infinite alternate;
     }
     @keyframes floatOrb1 {
@@ -613,17 +613,18 @@
 
   <!-- Persistent Back & Home Navigation Pill (Visible on Sub-Pages Only) -->
   <div id="pageBackBar" aria-label="Navigasi kembali">
-    <button type="button" onclick="goBackPage()"
-      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 inline-flex items-center gap-1.5 transition">
-      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      <span>Kembali</span>
-    </button>
-    <div class="w-px h-5 bg-slate-200"></div>
     <button type="button" onclick="navigateTo('home')"
-      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-1.5 transition hover:brightness-110"
+      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-1.5 transition hover:brightness-110 shadow-sm"
       style="background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-2));">
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
       <span>Home</span>
+    </button>
+    <div class="w-px h-5 bg-slate-200/90"></div>
+    <button type="button" onclick="goBackPage()"
+      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition hover:brightness-95"
+      style="background-color: var(--theme-soft); color: var(--theme-text); border: 1px solid var(--theme-border);">
+      <span>Kembali</span>
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>
   </div>
 
@@ -985,38 +986,39 @@
 
     <!-- 2. PROFIL -->
     <section id="view-profil" class="view-section">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="mb-8">
-          <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Halaman Profil</span>
-          <h1 class="text-3xl font-bold text-slate-900 mt-1">Profil Pendidik &amp; Guru Penggerak</h1>
-        </div>
-
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-6">
-          <div class="h-32 bg-gradient-to-r from-brand-900 via-brand-800 to-teal-700"></div>
-          <div class="px-6 sm:px-8 pb-8">
-            <div class="flex flex-col sm:flex-row sm:items-end gap-5 -mt-14 mb-6">
-              <div class="w-28 h-28 rounded-2xl bg-slate-100 border-4 border-white shadow-md flex items-center justify-center text-slate-400 shrink-0 overflow-hidden relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-md border border-slate-200/80 overflow-hidden mb-6">
+          <!-- Animated Green Gradient Banner with Enlarged Photo & White Name Inside -->
+          <div class="relative overflow-hidden px-6 sm:px-10 py-8 sm:py-10 text-white"
+               style="background: linear-gradient(125deg, #064e3b 0%, #047857 42%, #0f766e 72%, #065f46 100%); background-size: 220% 220%; animation: heroShift 11s ease infinite;">
+            <div class="absolute inset-0 opacity-[0.10] pointer-events-none"
+                 style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 24px 24px;"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-center gap-6 sm:gap-8 text-center sm:text-left">
+              <!-- Enlarged Profile Photo Inside Green Banner -->
+              <div class="w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-2xl bg-white/10 border-4 border-white/90 shadow-xl flex items-center justify-center shrink-0 overflow-hidden">
                 <img src="images/foto-profil.png?v=2" alt="Agus Hari Sutrisno" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                <div class="hidden w-full h-full flex items-center justify-center">
-                  <i data-lucide="user" class="w-14 h-14"></i>
+                <div class="hidden w-full h-full flex items-center justify-center text-white/80">
+                  <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
                 </div>
               </div>
-              <div class="flex-1 pt-2 sm:pt-16">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Agus Hari Sutrisno S.Pd., M.Pd., Gr.</h2>
-                <p class="text-brand-700 font-semibold text-sm mt-0.5">Guru Kelas V • SD Negeri Kedungrejo I</p>
-                <div class="flex flex-wrap gap-2 mt-2.5">
-                  <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200 text-xs font-medium">Guru Penggerak Angkatan 7</span>
-                  <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">Pengajar Praktik PGP A11</span>
-                  <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-xs font-medium">Kabupaten Probolinggo</span>
-                </div>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-extrabold tracking-wide leading-[1.15] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]"
+                    style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.65rem, 3.1vw, 2.75rem);">
+                  Agus Hari Sutrisno S.Pd., M.Pd., Gr.
+                </h2>
+                <p class="text-emerald-100 font-semibold text-base sm:text-lg mt-2 tracking-wide">
+                  Guru Kelas &bull; SD Negeri Kedungrejo I
+                </p>
               </div>
             </div>
+          </div>
 
+          <div class="p-6 sm:p-8">
             <!-- Grid Data Diri & Pendidikan -->
             <div class="grid lg:grid-cols-2 gap-6">
-              <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200">
-                <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wide flex items-center gap-2 mb-4">
-                  <i data-lucide="id-card" class="w-4 h-4 text-brand-700"></i>
+              <div class="bg-sky-50/85 rounded-2xl p-5 sm:p-6 border border-sky-200 shadow-sm">
+                <h3 class="font-bold text-sky-900 text-sm uppercase tracking-wide flex items-center gap-2 mb-4">
+                  <i data-lucide="id-card" class="w-4 h-4 text-sky-600"></i>
                   Data Diri
                 </h3>
                 <dl class="space-y-2.5 text-sm">
@@ -1030,7 +1032,7 @@
                   </div>
                   <div class="grid grid-cols-3 gap-2 border-b border-slate-200 pb-2">
                     <dt class="text-slate-500 font-medium">Tanggal Lahir</dt>
-                    <dd class="col-span-2 text-slate-800">15 Agustus 1993</dd>
+                    <dd class="col-span-2 text-slate-800">15 Agustus</dd>
                   </div>
                   <div class="grid grid-cols-3 gap-2 border-b border-slate-200 pb-2">
                     <dt class="text-slate-500 font-medium">Jenis Kelamin</dt>
@@ -1054,12 +1056,12 @@
                   </div>
                   <div class="grid grid-cols-3 gap-2">
                     <dt class="text-slate-500 font-medium">Jabatan</dt>
-                    <dd class="col-span-2 font-medium text-slate-800">Guru Kelas V</dd>
+                    <dd class="col-span-2 font-medium text-slate-800">Guru Kelas</dd>
                   </div>
                 </dl>
               </div>
 
-              <div class="bg-brand-50/60 rounded-2xl p-5 sm:p-6 border border-brand-200">
+              <div class="bg-emerald-50/85 rounded-2xl p-5 sm:p-6 border border-emerald-200 shadow-sm">
                 <h3 class="font-bold text-brand-900 text-sm uppercase tracking-wide flex items-center gap-2 mb-4">
                   <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-700"></i>
                   Pendidikan
@@ -1067,27 +1069,27 @@
                 <ol class="relative border-l-2 border-brand-200 ml-2 space-y-4">
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-700 border-2 border-white"></span>
-                    <div class="font-bold text-slate-900 text-sm">S2 Universitas PGRI Madiun ( 2026 )</div>
+                    <div class="font-bold text-slate-900 text-sm">S2 Universitas PGRI Madiun</div>
                   </li>
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-2 border-white"></span>
-                    <div class="font-bold text-slate-900 text-sm">S1 Universitas Terbuka ( 2020 )</div>
+                    <div class="font-bold text-slate-900 text-sm">S1 Universitas Terbuka</div>
                   </li>
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-2 border-white"></span>
-                    <div class="font-bold text-slate-900 text-sm">S1 Universitas Panca Marga ( 2015 )</div>
+                    <div class="font-bold text-slate-900 text-sm">S1 Universitas Panca Marga</div>
                   </li>
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-2 border-white"></span>
-                    <div class="font-semibold text-slate-800 text-sm">MAN 2 Probolinggo ( 2010 )</div>
+                    <div class="font-semibold text-slate-800 text-sm">MAN 2 Probolinggo</div>
                   </li>
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-2 border-white"></span>
-                    <div class="font-semibold text-slate-800 text-sm">MTs N Probolinggo ( 2007 )</div>
+                    <div class="font-semibold text-slate-800 text-sm">MTs N Probolinggo</div>
                   </li>
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></span>
-                    <div class="font-semibold text-slate-800 text-sm">SD Negeri Kademangan IV ( 2004 )</div>
+                    <div class="font-semibold text-slate-800 text-sm">SD Negeri Kademangan IV</div>
                   </li>
                 </ol>
               </div>
@@ -1096,7 +1098,7 @@
         </div>
 
         <!-- Publikasi & HAKI -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6">
+        <div class="bg-indigo-50/75 rounded-2xl shadow-sm border border-indigo-200 p-6 sm:p-8 mb-6">
           <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-5">
             <i data-lucide="book-marked" class="w-5 h-5 text-indigo-600"></i>
             Publikasi
@@ -1149,7 +1151,7 @@
         <!-- Bukti Karya, Pengalaman, Organisasi -->
         <div class="grid lg:grid-cols-3 gap-6">
           <!-- Bukti Karya -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="bg-amber-50/80 rounded-2xl shadow-sm border border-amber-200 p-6">
             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-4">
               <i data-lucide="sparkles" class="w-5 h-5 text-amber-600"></i>
               Bukti Karya
@@ -1167,7 +1169,7 @@
           </div>
 
           <!-- Pengalaman -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="bg-rose-50/75 rounded-2xl shadow-sm border border-rose-200 p-6">
             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-4">
               <i data-lucide="briefcase" class="w-5 h-5 text-brand-700"></i>
               Pengalaman
@@ -1185,7 +1187,7 @@
           </div>
 
           <!-- Organisasi -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="bg-teal-50/75 rounded-2xl shadow-sm border border-teal-200 p-6">
             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-4">
               <i data-lucide="network" class="w-5 h-5 text-sky-600"></i>
               Organisasi
