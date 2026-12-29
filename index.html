@@ -585,6 +585,36 @@
       body.sidebar-open #pageBackBar { display: none; }
     }
 
+
+    /* Floating Translucent Geometric Rings & Soft Rising Bubbles (Unique Animated Background for Sub-Pages) */
+    .bg-bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), color-mix(in srgb, var(--theme-accent) 26%, transparent));
+      border: 1px solid color-mix(in srgb, var(--theme-accent) 22%, transparent);
+      box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--theme-accent) 30%, transparent);
+      pointer-events: none;
+      animation: riseBubble linear infinite;
+    }
+    @keyframes riseBubble {
+      0%   { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      15%  { opacity: 0.65; }
+      85%  { opacity: 0.45; }
+      100% { transform: translateY(-115vh) translateX(45px) scale(1.12); opacity: 0; }
+    }
+    .bg-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 2px dashed color-mix(in srgb, var(--theme-accent) 22%, transparent);
+      pointer-events: none;
+      animation: spinSlow linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -600,6 +630,17 @@
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
     <div class="bg-orb bg-orb-3"></div>
+    <!-- Rotating Dashed Rings -->
+    <div class="bg-ring" style="width: 340px; height: 340px; top: -80px; right: 6%; animation-duration: 38s;"></div>
+    <div class="bg-ring" style="width: 220px; height: 220px; bottom: 8%; left: 3%; animation-duration: 28s; animation-direction: reverse;"></div>
+    <!-- Soft Rising Glass Bubbles -->
+    <div class="bg-bubble" style="left: 8%; width: 26px; height: 26px; animation-duration: 15s; animation-delay: 0s;"></div>
+    <div class="bg-bubble" style="left: 20%; width: 42px; height: 42px; animation-duration: 19s; animation-delay: 3s;"></div>
+    <div class="bg-bubble" style="left: 36%; width: 18px; height: 18px; animation-duration: 13s; animation-delay: 1s;"></div>
+    <div class="bg-bubble" style="left: 54%; width: 52px; height: 52px; animation-duration: 22s; animation-delay: 5s;"></div>
+    <div class="bg-bubble" style="left: 71%; width: 28px; height: 28px; animation-duration: 16s; animation-delay: 2s;"></div>
+    <div class="bg-bubble" style="left: 86%; width: 38px; height: 38px; animation-duration: 20s; animation-delay: 4s;"></div>
+    <div class="bg-bubble" style="left: 94%; width: 22px; height: 22px; animation-duration: 14s; animation-delay: 6s;"></div>
   </div>
 
   <!-- Navbar -->
@@ -994,9 +1035,9 @@
             <div class="absolute inset-0 opacity-[0.10] pointer-events-none"
                  style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 24px 24px;"></div>
             <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-center gap-6 sm:gap-8 text-center sm:text-left">
-              <!-- Enlarged Profile Photo Inside Green Banner -->
-              <div class="w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-2xl bg-white/10 border-4 border-white/90 shadow-xl flex items-center justify-center shrink-0 overflow-hidden">
-                <img src="images/foto-profil.png?v=2" alt="Agus Hari Sutrisno" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+              <!-- Full Portrait Photo (2:3 Formal Ratio) Inside Green Banner -->
+              <div class="w-32 sm:w-36 lg:w-40 aspect-[2/3] rounded-2xl bg-red-600 border-4 border-white/95 shadow-2xl flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="images/foto-profil.png?v=3" alt="Agus Hari Sutrisno" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                 <div class="hidden w-full h-full flex items-center justify-center text-white/80">
                   <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
                 </div>
@@ -1006,8 +1047,20 @@
                     style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.65rem, 3.1vw, 2.75rem);">
                   Agus Hari Sutrisno S.Pd., M.Pd., Gr.
                 </h2>
-                <p class="text-emerald-100 font-semibold text-base sm:text-lg mt-2 tracking-wide">
-                  Guru Kelas &bull; SD Negeri Kedungrejo I
+
+                <!-- School Logo + Name Side by Side -->
+                <div class="mt-3.5 inline-flex items-center gap-3 bg-white/12 backdrop-blur-sm border border-white/20 rounded-2xl px-3.5 py-2 shadow-sm">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                    <img src="images/logo-sd.png" alt="Logo SD Negeri Kedungrejo I" class="w-full h-full object-contain"
+                      onerror="const tries=['images/logo-sd.jpeg','images/logo-sd.jpg','images/WhatsApp%20Image%202026-06-04%20at%2010.30.53.jpeg','logo-sd.png','logo-sd.jpeg']; const i=parseInt(this.dataset.try||'0',10); if(i<tries.length){this.dataset.try=i+1; this.src=tries[i];}else{this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');}">
+                    <svg class="hidden w-6 h-6 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+                  </div>
+                  <span class="text-white font-bold text-base sm:text-lg tracking-wide">SD Negeri Kedungrejo I</span>
+                </div>
+
+                <!-- Separate Role Line Below School -->
+                <p class="text-emerald-100 font-semibold text-base sm:text-lg mt-2.5 tracking-wide">
+                  Guru Kelas
                 </p>
               </div>
             </div>
@@ -1090,6 +1143,10 @@
                   <li class="pl-5 relative">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></span>
                     <div class="font-semibold text-slate-800 text-sm">SD Negeri Kademangan IV</div>
+                  </li>
+                  <li class="pl-5 relative">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></span>
+                    <div class="font-semibold text-slate-800 text-sm">TK Tunas Bakti</div>
                   </li>
                 </ol>
               </div>
